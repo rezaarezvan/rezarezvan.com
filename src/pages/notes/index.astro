@@ -74,80 +74,68 @@ const levels = [
       </p>
     </header>
     {levels.map((level) => (
-        <section class="notes-level">
-          <h2>{level.name}</h2>
-          <p class="notes-level-description">{level.description}</p>
+      <section class="notes-level">
+        <h2>{level.name}</h2>
+        <p class="notes-level-description">{level.description}</p>
 
-          <div class="notes-grid">
-            {level.subjects.map((subject) => {
-              const subjectImage = getSubjectImage(subject.slug, level.images)
+        <div class="notes-grid">
+          {level.subjects.map((subject) => {
+            const subjectImage = getSubjectImage(subject.slug, level.images)
 
-              return (
-                <Link
-                  href={`/notes/${level.slug}/${subject.slug}`}
-                  class="notes-card"
-                >
-                  <div class="notes-card-body">
-                    <div class="notes-card-head">
-                      <div class="notes-card-kicker">
-                        {level.name} • {subject.slug.toUpperCase()}
-                      </div>
-                      <h3>
-                        {capitalizeWords(subject.title)}
-                      </h3>
+            return (
+              <Link
+                href={`/notes/${level.slug}/${subject.slug}`}
+                class="notes-card"
+              >
+                <div class="notes-card-body">
+                  <div class="notes-card-head">
+                    <div class="notes-card-kicker">
+                      {level.name} • {subject.slug.toUpperCase()}
                     </div>
-
-                    {subjectImage && (
-                      <div class="notes-card-image-frame">
-                        <Image
-                          src={subjectImage}
-                          alt=""
-                          class="notes-card-image"
-                          width={400}
-                          height={240}
-                          format="webp"
-                          quality={80}
-                          loading="lazy"
-                          aria-hidden="true"
-                        />
-                      </div>
-                    )}
+                    <h3>{capitalizeWords(subject.title)}</h3>
                   </div>
 
-                  <div class="notes-card-footer">
-                    <div class="notes-card-meta">
-                      <div class="notes-card-count">
-                        <Icon
-                          name="file-text"
-                          class="notes-card-icon"
-                        />
-                        <span>
-                          {subject.count}{' '}
-                          {subject.count === 1 ? 'post' : 'posts'}
-                        </span>
-                      </div>
-                      <Icon
-                        name="arrow-right"
-                        class="notes-card-arrow"
+                  {subjectImage && (
+                    <div class="notes-card-image-frame">
+                      <Image
+                        src={subjectImage}
+                        alt=""
+                        class="notes-card-image"
+                        width={400}
+                        height={240}
+                        format="webp"
+                        quality={80}
+                        loading="lazy"
+                        aria-hidden="true"
                       />
                     </div>
+                  )}
+                </div>
+
+                <div class="notes-card-footer">
+                  <div class="notes-card-meta">
+                    <div class="notes-card-count">
+                      <Icon name="file-text" class="notes-card-icon" />
+                      <span>
+                        {subject.count} {subject.count === 1 ? 'post' : 'posts'}
+                      </span>
+                    </div>
+                    <Icon name="arrow-right" class="notes-card-arrow" />
                   </div>
-                </Link>
-              )
-            })}
-          </div>
-        </section>
-      ))}
+                </div>
+              </Link>
+            )
+          })}
+        </div>
+      </section>
+    ))}
 
     {levels.length === 0 && (
-        <div class="notes-empty">
-          <Icon
-            name="book-open"
-            class="notes-empty-icon"
-          />
-          <p>No courses found.</p>
-        </div>
-      )}
+      <div class="notes-empty">
+        <Icon name="book-open" class="notes-empty-icon" />
+        <p>No courses found.</p>
+      </div>
+    )}
   </section>
 </Layout>
 

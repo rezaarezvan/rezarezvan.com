@@ -104,14 +104,14 @@ if (publication.data.authorNotes) {
     <PaintingBackdrop slot="backdrop" image={publication.data.image} />
   )}
   {headings?.length > 0 && (
-      <TableOfContents
-        slot="table-of-contents"
-        headings={headings}
-        source={publication.body}
-        title={publication.data.title}
-        readingTime={publicationReadingTime}
-      />
-    )}
+    <TableOfContents
+      slot="table-of-contents"
+      headings={headings}
+      source={publication.body}
+      title={publication.data.title}
+      readingTime={publicationReadingTime}
+    />
+  )}
   <section class="post-grid">
     <div class="col-start-2">
       <Breadcrumbs
@@ -135,20 +135,20 @@ if (publication.data.authorNotes) {
         <p class="publication-authors" set:html={authors} />
 
         {Object.keys(uniqueAuthorNotes).length > 0 && (
-            <ul class="publication-author-notes">
-              {Object.entries(uniqueAuthorNotes).map(([symbol, meaning]) => (
-                <li>
-                  <sup>{symbol}</sup> {meaning}
-                </li>
-              ))}
-            </ul>
-          )}
+          <ul class="publication-author-notes">
+            {Object.entries(uniqueAuthorNotes).map(([symbol, meaning]) => (
+              <li>
+                <sup>{symbol}</sup> {meaning}
+              </li>
+            ))}
+          </ul>
+        )}
 
         <p class="publication-venue">
           {publication.data.venue}
           {publication.data.venueShort && (
-              <span> ({publication.data.venueShort})</span>
-            )}
+            <span> ({publication.data.venueShort})</span>
+          )}
           <span>{formatDate(publication.data.date)}</span>
           {revised && (
             <>
@@ -160,61 +160,61 @@ if (publication.data.authorNotes) {
 
         <div class="publication-actions">
           {publication.data.paperUrl && (
-              <a
-                href={publication.data.paperUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class={cn(
-                  buttonVariants({ variant: 'outline' }),
-                  'publication-action',
-                )}
-              >
-                <Icon name="file-text" class="size-4" />
-                Paper
-              </a>
-            )}
+            <a
+              href={publication.data.paperUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={cn(
+                buttonVariants({ variant: 'outline' }),
+                'publication-action',
+              )}
+            >
+              <Icon name="file-text" class="size-4" />
+              Paper
+            </a>
+          )}
           {publication.data.codeUrl && (
-              <a
-                href={publication.data.codeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class={cn(
-                  buttonVariants({ variant: 'outline' }),
-                  'publication-action',
-                )}
-              >
-                <Icon name="code" class="size-4" />
-                Code
-              </a>
-            )}
+            <a
+              href={publication.data.codeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={cn(
+                buttonVariants({ variant: 'outline' }),
+                'publication-action',
+              )}
+            >
+              <Icon name="code" class="size-4" />
+              Code
+            </a>
+          )}
           {publication.data.datasetUrl && (
-              <a
-                href={publication.data.datasetUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class={cn(
-                  buttonVariants({ variant: 'outline' }),
-                  'publication-action',
-                )}
-              >
-                <Icon name="database" class="size-4" />
-                Dataset
-              </a>
-            )}
+            <a
+              href={publication.data.datasetUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={cn(
+                buttonVariants({ variant: 'outline' }),
+                'publication-action',
+              )}
+            >
+              <Icon name="database" class="size-4" />
+              Dataset
+            </a>
+          )}
           {publication.data.doiUrl && (
-              <a
-                href={publication.data.doiUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class={cn(
-                  buttonVariants({ variant: 'outline' }),
-                  'publication-action',
-                )}
-              >
-                <Icon name="link" class="size-4" />
-                DOI
-              </a>
-            )}
+            <a
+              href={publication.data.doiUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={cn(
+                buttonVariants({ variant: 'outline' }),
+                'publication-action',
+              )}
+            >
+              <Icon name="link" class="size-4" />
+              DOI
+            </a>
+          )}
         </div>
       </div>
     </section>

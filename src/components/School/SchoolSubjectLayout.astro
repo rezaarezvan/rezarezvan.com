@@ -65,18 +65,18 @@ const subjectImage = getSubjectImage(subject)
 
   <section class="school-subject-hero" data-pagefind-ignore>
     {subjectImage && (
-        <Image
-          src={subjectImage}
-          alt={`${subjectName} image`}
-          class="school-subject-hero-image"
-          width={800}
-          height={450}
-          format="webp"
-          quality={75}
-          loading="eager"
-          aria-hidden="true"
-        />
-      )}
+      <Image
+        src={subjectImage}
+        alt={`${subjectName} image`}
+        class="school-subject-hero-image"
+        width={800}
+        height={450}
+        format="webp"
+        quality={75}
+        loading="eager"
+        aria-hidden="true"
+      />
+    )}
     <h1>
       {subjectName}
       <span> ({subject.toUpperCase()}) </span>
@@ -85,32 +85,30 @@ const subjectImage = getSubjectImage(subject)
 
   <section data-pagefind-ignore>
     {subjectEntries.length > 0 ? (
-        <ul class="school-post-list">
-          {subjectEntries.map((entry) => (
-            <li>
-              <Link
-                href={getPostUrl(collection, entry.id)}
-                class="school-post-card"
-              >
-                <div class="school-post-card-copy">
-                  <h2><InlineMathText text={entry.data.title} /></h2>
-                  <p>
-                    {entry.data.description}
-                  </p>
-                  <div class="school-post-card-meta">
-                    <Icon name="calendar" class="size-3.5" />
-                    <span>{formatDate(entry.data.date)}</span>
-                  </div>
+      <ul class="school-post-list">
+        {subjectEntries.map((entry) => (
+          <li>
+            <Link
+              href={getPostUrl(collection, entry.id)}
+              class="school-post-card"
+            >
+              <div class="school-post-card-copy">
+                <h2>
+                  <InlineMathText text={entry.data.title} />
+                </h2>
+                <p>{entry.data.description}</p>
+                <div class="school-post-card-meta">
+                  <Icon name="calendar" class="size-3.5" />
+                  <span>{formatDate(entry.data.date)}</span>
                 </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p class="school-empty">
-          No posts available for this subject.
-        </p>
-      )}
+              </div>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="school-empty">No posts available for this subject.</p>
+    )}
   </section>
 </Layout>
 

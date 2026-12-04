@@ -85,7 +85,8 @@ const news = await Promise.all(
             class="home-link"
             >Data Science and AI division</a
           >
-          at Chalmers University of Technology. I am fortunate to be advised by
+          at Chalmers University of Technology, where I am fortunate enough to
+          be advised by
           <a
             href="https://annalouisegautier.com/"
             target="_blank"
@@ -100,14 +101,22 @@ const news = await Promise.all(
             rel="noopener noreferrer"
             class="home-link"
             >OPTIMA research group</a
-          >.
+          >. I am also an affiliated PhD student in the
+          <a
+            href="https://wasp-sweden.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="home-link"
+            >Wallenberg AI, Autonomous Systems and Software Program (WASP)</a
+          >
+          Graduate School.
         </p>
         <p>
           Broadly, I am interested in multi-agent decision-making in uncertain
-          and risk-critical environments, where agents must learn or plan. In
-          particular, I study the design of mechanisms and algorithms for such
-          settings, often drawing on machine learning and reinforcement
-          learning.
+          and risk-critical environments, where agents must learn and or plan.
+          In particular, I like to think about the design of mechanisms and
+          algorithms in these settings, often using machine learning and
+          reinforcement learning.
         </p>
         <p>
           Previously, I received my MSc in
@@ -154,15 +163,15 @@ const news = await Promise.all(
         <h2 class="home-section-title">News</h2>
         <ul class="home-news-list">
           {news.map(({ entry, Content }) => (
-              <li class="home-news-item">
-                <div class="home-news-date">
-                  {formatNewsDate(entry.data.date)}
-                </div>
-                <div class="home-news-content">
-                  <Content />
-                </div>
-              </li>
-            ))}
+            <li class="home-news-item">
+              <div class="home-news-date">
+                {formatNewsDate(entry.data.date)}
+              </div>
+              <div class="home-news-content">
+                <Content />
+              </div>
+            </li>
+          ))}
         </ul>
       </section>
 
@@ -182,8 +191,10 @@ const news = await Promise.all(
 
         <ul class="home-card-list">
           {essays.map((essay) => (
-              <li><EssayListItem essay={essay} /></li>
-            ))}
+            <li>
+              <EssayListItem essay={essay} />
+            </li>
+          ))}
         </ul>
       </section>
     </section>

@@ -13,12 +13,12 @@ const { entries = [] } = Astro.props
 ---
 
 {entries.length > 0 && (
-    <section class="references" aria-label="References">
-      <h2 id="references">References</h2>
-      <ol>
-        {entries.map(({ key, html }, index) => (
-          <li id={`ref-${index + 1}`} data-cite-key={key} set:html={html} />
-        ))}
-      </ol>
-    </section>
-  )}
+  <section class="references" aria-label="References">
+    <h2 id="references">References</h2>
+    <ol>
+      {entries.map(({ key, html }, index) => (
+        <li id={`ref-${index + 1}`} data-cite-key={key} set:html={html} />
+      ))}
+    </ol>
+  </section>
+)}

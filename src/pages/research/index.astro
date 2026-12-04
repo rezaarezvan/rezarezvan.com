@@ -197,58 +197,58 @@ const projects = [
     <section class="research-projects">
       <h2>Selected Projects</h2>
       {projects.map((project, index) => (
-          <article class="research-project">
-            <div class="research-project-copy">
+        <article class="research-project">
+          <div class="research-project-copy">
             <h3>{project.title}</h3>
-              {project.links.length > 0 && (
-                <div class="research-project-links">
-                  {project.links.map((link) => (
-                    <Link
-                      href={link.href}
-                      external={link.external ?? true}
-                      class={cn(
-                        buttonVariants({
-                          variant: 'outline',
-                          size: 'sm',
-                        }),
-                        'research-button',
-                      )}
-                    >
-                      <Icon name={link.icon} class="size-4" />
-                      {link.label}
-                    </Link>
-                  ))}
-                </div>
-                )}
-              {project.highlight && (
-                <div class="research-highlight">
-                  <Icon name="award" class="research-highlight-icon" />
-                  <div>
-                    <div class="research-highlight-title">
-                      {project.highlight.title}
-                    </div>
-                    <div class="research-highlight-body">
-                      {project.highlight.body}
-                    </div>
+            {project.links.length > 0 && (
+              <div class="research-project-links">
+                {project.links.map((link) => (
+                  <Link
+                    href={link.href}
+                    external={link.external ?? true}
+                    class={cn(
+                      buttonVariants({
+                        variant: 'outline',
+                        size: 'sm',
+                      }),
+                      'research-button',
+                    )}
+                  >
+                    <Icon name={link.icon} class="size-4" />
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+            )}
+            {project.highlight && (
+              <div class="research-highlight">
+                <Icon name="award" class="research-highlight-icon" />
+                <div>
+                  <div class="research-highlight-title">
+                    {project.highlight.title}
+                  </div>
+                  <div class="research-highlight-body">
+                    {project.highlight.body}
                   </div>
                 </div>
-              )}
-              <div class="prose">
-                <p set:html={renderInlineMath(project.body, false)} />
               </div>
-            </div>
-
+            )}
             <div class="prose">
-              <figure class="astro-figure">
-                <Image src={project.image} alt={project.imageAlt} />
-                <figcaption>
-                  <span class="figure-number">Figure {index + 1}:</span>{' '}
-                  <span set:html={renderInlineMath(project.imageCaption)} />
-                </figcaption>
-              </figure>
+              <p set:html={renderInlineMath(project.body, false)} />
             </div>
-          </article>
-        ))}
+          </div>
+
+          <div class="prose">
+            <figure class="astro-figure">
+              <Image src={project.image} alt={project.imageAlt} />
+              <figcaption>
+                <span class="figure-number">Figure {index + 1}:</span>{' '}
+                <span set:html={renderInlineMath(project.imageCaption)} />
+              </figcaption>
+            </figure>
+          </div>
+        </article>
+      ))}
     </section>
   </section>
 </Layout>

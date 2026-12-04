@@ -23,34 +23,29 @@ const { items } = Astro.props
       </a>
     </li>
     {items.map((item, index) => (
-        <>
-          <li role="presentation" aria-hidden="true">
-            <Icon name="chevron-right" class="size-3.5" />
-          </li>
-          <li class="breadcrumb-item">
-            {index === items.length - 1 ? (
-              <span aria-current="page" class="breadcrumb-current">
-                <span class="breadcrumb-content">
-                  {item.icon && (
-                    <Icon name={item.icon} class="size-4 shrink-0" />
-                  )}
-                  <InlineMathText text={item.label} />
-                </span>
+      <>
+        <li role="presentation" aria-hidden="true">
+          <Icon name="chevron-right" class="size-3.5" />
+        </li>
+        <li class="breadcrumb-item">
+          {index === items.length - 1 ? (
+            <span aria-current="page" class="breadcrumb-current">
+              <span class="breadcrumb-content">
+                {item.icon && <Icon name={item.icon} class="size-4 shrink-0" />}
+                <InlineMathText text={item.label} />
               </span>
-            ) : (
-              <a
-                class="breadcrumb-link"
-                href={item.href}
-              >
-                <span class="breadcrumb-content">
-                  {item.icon && <Icon name={item.icon} class="size-4" />}
-                  <InlineMathText text={item.label} />
-                </span>
-              </a>
-            )}
-          </li>
-        </>
-      ))}
+            </span>
+          ) : (
+            <a class="breadcrumb-link" href={item.href}>
+              <span class="breadcrumb-content">
+                {item.icon && <Icon name={item.icon} class="size-4" />}
+                <InlineMathText text={item.label} />
+              </span>
+            </a>
+          )}
+        </li>
+      </>
+    ))}
   </ol>
 </nav>
 

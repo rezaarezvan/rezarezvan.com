@@ -51,14 +51,14 @@ const postReadingTime = getEssayReadingTime(post)
     <PaintingBackdrop slot="backdrop" image={post.data.image} />
   )}
   {headings?.length > 0 && (
-      <TableOfContents
-        slot="table-of-contents"
-        headings={headings}
-        source={post.body}
-        title={post.data.title}
-        readingTime={postReadingTime}
-      />
-    )}
+    <TableOfContents
+      slot="table-of-contents"
+      headings={headings}
+      source={post.body}
+      title={post.data.title}
+      readingTime={postReadingTime}
+    />
+  )}
 
   <section class="post-grid">
     <div class="col-start-2">
@@ -90,11 +90,11 @@ const postReadingTime = getEssayReadingTime(post)
       <div class="essay-hero-meta">
         <span>{formatDate(post.data.date)}</span>
         {lastModified && (
-            <>
-              <Separator orientation="vertical" className="h-4!" />
-              <span>Revised: {lastModified}</span>
-            </>
-          )}
+          <>
+            <Separator orientation="vertical" className="h-4!" />
+            <span>Revised: {lastModified}</span>
+          </>
+        )}
         <Separator orientation="vertical" className="h-4!" />
         <span>{postReadingTime}</span>
       </div>

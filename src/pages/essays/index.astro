@@ -38,7 +38,9 @@ const years = Object.keys(essaysByYear).sort((a, b) => Number(b) - Number(a))
         <h2 class="listing-year">{year}</h2>
         <ol class="essay-list">
           {essaysByYear[year].map((essay) => (
-            <li><EssayListItem essay={essay} /></li>
+            <li>
+              <EssayListItem essay={essay} />
+            </li>
           ))}
         </ol>
       </section>

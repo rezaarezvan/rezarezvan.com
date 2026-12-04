@@ -54,14 +54,14 @@ const postReadingTime = readingTimeSchool(post.body || '')
 >
   <PostHead slot="head" post={post} />
   {headings?.length > 0 && (
-      <TableOfContents
-        slot="table-of-contents"
-        headings={headings}
-        source={post.body}
-        title={post.data.title}
-        readingTime={postReadingTime}
-      />
-    )}
+    <TableOfContents
+      slot="table-of-contents"
+      headings={headings}
+      source={post.body}
+      title={post.data.title}
+      readingTime={postReadingTime}
+    />
+  )}
 
   <section class="post-grid">
     <div class="col-start-2">
@@ -83,14 +83,14 @@ const postReadingTime = readingTimeSchool(post.body || '')
     </div>
 
     {post.data.image && (
-        <Image
-          src={post.data.image}
-          alt={plainInlineMath(post.data.title)}
-          width={1200}
-          height={630}
-          class="school-post-image"
-        />
-      )}
+      <Image
+        src={post.data.image}
+        alt={plainInlineMath(post.data.title)}
+        width={1200}
+        height={630}
+        class="school-post-image"
+      />
+    )}
 
     <section class="school-post-hero col-start-2">
       <div class="school-post-hero-copy">
@@ -105,12 +105,10 @@ const postReadingTime = readingTimeSchool(post.body || '')
             <span>Date: {formatDate(post.data.date)}</span>
             <Separator orientation="vertical" className="h-4!" />
             {lastModified && (
-                <>
-                  <div>
-                    Last modified: {lastModified}
-                  </div>
-                </>
-              )}
+              <>
+                <div>Last modified: {lastModified}</div>
+              </>
+            )}
             <Separator orientation="vertical" className="h-4!" />
             <span>{postReadingTime}</span>
           </div>
