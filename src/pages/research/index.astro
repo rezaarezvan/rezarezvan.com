@@ -23,12 +23,15 @@ const projects = [
       'An incomplete training matrix and the instances usable under aliasing, filtering, and generative restoration.',
     imageCaption:
       'Usable training instances under MCAR with $p = 0.3$: aliasing uses all $n$ instances but ignores the missingness mask, filtering only uses the $n(1-p)^d$ complete instances, and generative restoration uses all $n$ instances after generating the missing values.',
-    highlight: null,
+    highlight: {
+      title: 'Accepted to ICLR 2027',
+      body: 'Main track. 45,000 complete submissions, with an overall acceptance rate of about 24%.',
+    },
     body: 'Active Feature Acquisition (AFA) formalizes the trade-off between feature cost and predictive performance during sequential feature selection. However, prior AFA work largely assumes access to complete training data, an assumption that is often violated in practice. In this work, we study AFA with incomplete training data and show that under missing completely at random (MCAR) data, one-step acquisition values remain unchanged, whereas multi-step values can decrease. We analyze three approaches to learning from incomplete data: aliasing, filtering, and generative restoration, and find that missingness mainly damages methods that exploit multi-step acquisitions, while generative restoration is able to recover lost performance in many experiments.',
     links: [
       {
-        href: 'https://arxiv.org/abs/2609.32325',
-        label: 'arXiv',
+      href: 'https://openreview.net/forum?id=Rtcp19g9wT',
+        label: 'OpenReview',
         icon: 'lucide:file-text',
         external: true,
       },
@@ -36,6 +39,12 @@ const projects = [
         href: 'https://github.com/MachineLearning-DecisionMaking/AFABench/tree/missing-data',
         label: 'Code',
         icon: 'lucide:code',
+        external: true,
+      },
+      {
+        href: 'https://arxiv.org/abs/2609.32325',
+        label: 'arXiv',
+        icon: 'lucide:file-text',
         external: true,
       },
     ],
@@ -55,12 +64,6 @@ const projects = [
     body: 'AFA methods sequentially select which features to acquire for each instance, balancing predictive performance against acquisition cost. In this work, we introduce AFABench, the first benchmark framework for AFA, consisting of synthetic and real-world datasets, static, myopic, and reinforcement learning-based methods, and a modular design for adding new methods and tasks. We also introduce CUBE-NM, a synthetic dataset where myopic acquisition fails, to test whether methods are able to plan ahead.',
     links: [
       {
-        href: 'https://arxiv.org/abs/2508.14734',
-        label: 'arXiv',
-        icon: 'lucide:file-text',
-        external: true,
-      },
-      {
         href: 'https://doi.org/10.1145/3770855.3817493',
         label: 'DOI',
         icon: 'lucide:link',
@@ -70,6 +73,12 @@ const projects = [
         href: 'https://github.com/MachineLearning-DecisionMaking/AFABench',
         label: 'Code',
         icon: 'lucide:code',
+        external: true,
+      },
+      {
+        href: 'https://arxiv.org/abs/2508.14734',
+        label: 'arXiv',
+        icon: 'lucide:file-text',
         external: true,
       },
     ],
