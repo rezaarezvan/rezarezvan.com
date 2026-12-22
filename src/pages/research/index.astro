@@ -12,10 +12,26 @@ import afaItdFigure from './_afa-itd.svg'
 import afaLoopFigure from './_afa-loop.svg'
 import causalityFigure from './_causality-delta.svg'
 import claudesLensFigure from './_claudeslens.svg'
+import seerFigure from './_seer.svg'
 import semlaItoFigure from './_semla-ito.svg'
 import { renderInlineMath } from '@/lib/math-utils'
 
 const projects = [
+  {
+    title:
+      'SEER: Shared-η Entropic Risk Allocation for Weakly Coupled Multi-Agent MDPs',
+    image: seerFigure,
+    imageAlt:
+      'Three Mars rovers navigating to tasks, with the entropic risk of each rover flowing into a shared budget next to a confidence penalty.',
+    imageCaption:
+      'Three Mars rovers share a budget $L$ for safe moves (solid), while regular moves (dashed) are free but unreliable. The entropic risks $\\rho_\\eta(C_i)$ of the rovers add up, and the shared $\\eta$ trades them off against the confidence penalty $\\kappa_\\alpha / \\eta$.',
+    highlight: {
+      title: 'Accepted to AAMAS 2027',
+      body: 'Proceedings. 3,245 submissions, with an acceptance rate of about 16%.',
+    },
+    body: 'Many multi-agent systems consist of agents that evolve independently but share a global resource budget. Prior work either uses chance constraints, which only capture how often the budget is exceeded, or tail-based risk constraints, which couple the agents through the joint tail of their total consumption. In this work, we consider the entropic risk family and show that the risk-constrained problem reduces to an additive allocation of entropic risk across agents. We introduce SEER, which combines this allocation with a search over a shared parameter $\\eta$, in two variants: Direct SEER, which constructs the reward-risk Pareto frontier of each agent, and Precomputed SEER, which selects from a given set of policies. We derive reward bounds for both, and find on three domains with up to 1,000 agents that no prior method attains both a higher reward and a lower violation severity than Direct SEER.',
+    links: [],
+  },
   {
     title: 'Active Feature Acquisition With Incomplete Training Data',
     image: afaItdFigure,
